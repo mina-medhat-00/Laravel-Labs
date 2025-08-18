@@ -1,0 +1,33 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="max-w-2xl mx-auto mt-8">
+    <h1 class="text-xl font-bold">{{ $post->title }}</h1>
+    <p class="mb-2">{{ $post->content }}</p>
+    <p class="mb-6">By {{ $post->user->name }}</p>
+    <p class="mb-6">Created at {{ $post->created_at }}</p>
+    @foreach($post->comments as $comment)
+    <div class="bg-gray-100 p-4 mb-4">
+        <p>{{ $comment->user->name }}</p>
+        <p>{{ $comment->body }}</p>
+    </div>
+    @endforeach
+</div>
+
+<div class="max-w-2xl mx-auto mt-8">
+    <form action="{{route('comments.store', $post->id)}}" method="POST">
+        @csrf
+        <input type="text" name="body" placeholder="Add a comment...">
+        <div class="form-group">
+            <label for="user_id">Select User</label>
+            <select name="user_id" id="user_id" class="form-control" required>
+                <option value="">-- Select User --</option>
+                @foreach($users as $user)
+                <option value="{{ $user->id }}">{{ $user->name }}</option>
+                @endforeach
+            </select>
+        </div>
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Submit</button>
+    </form>
+</div>
+@endsection
