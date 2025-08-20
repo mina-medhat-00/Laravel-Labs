@@ -9,6 +9,6 @@ class PostSeeder extends Seeder
 {
     public function run(): void
     {
-        Post::factory()->count(500)->create();
+        Post::factory()->count(50)->create();
     }
 }

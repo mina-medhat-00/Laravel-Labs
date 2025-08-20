@@ -12,6 +12,13 @@
         <p>{{ $comment->body }}</p>
     </div>
     @endforeach
+    <form action="{{ route('posts.destroy', $post) }}" method="POST">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded" onclick="return confirm('Move this post to trash?')">
+            Move to Trash
+        </button>
+    </form>
 </div>
 
 <div class="max-w-2xl mx-auto mt-8">

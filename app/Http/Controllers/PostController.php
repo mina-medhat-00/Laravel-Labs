@@ -42,49 +42,46 @@ class PostController extends Controller
         return view('posts.show', compact('post', 'users'));
     }
 
-    public function edit(string $id)
+
+    public function edit(Post $post)
     {
-        $post = Post::findOrFail($id);
         return view('posts.edit', compact('post'));
     }
 
-    public function update(Request $request, string $id)
+    public function update(Request $request, Post $post)
     {
         $request->validate([
             'title' => 'required|string|max:255',
             'content' => 'required|string',
         ]);
 
-        $post = Post::findOrFail($id);
-        $post->update([
-            'title' => $request->title,
-            'content' => $request->content,
-        ]);
-
+        $post->update($request->only(['title', 'content']));
         return redirect()->route('posts.index');
     }
 
-    public function destroy(string $id)
+    public function destroy(Post $post)
     {
-        $post = Post::findOrFail($id);
         $post->delete();
-
         return redirect()->route('posts.index');
     }
 
-    public function restore(string $id)
+    public function trash()
+    {
+        $posts = Post::onlyTrashed()->with('user')->get();
+        return view('posts.trash', compact('posts'));
+    }
+
+    public function restore($id)
     {
         $post = Post::withTrashed()->findOrFail($id);
         $post->restore();
-
-        return redirect()->route('posts.index');
+        return redirect()->route('posts.trash')->with('success', 'Post restored');
     }
 
-    public function forceDelete(string $id)
+    public function forceDelete($id)
     {
         $post = Post::withTrashed()->findOrFail($id);
         $post->forceDelete();
-
-        return redirect()->route('posts.index');
+        return redirect()->route('posts.trash')->with('success', 'Post permanently deleted');
     }
 }

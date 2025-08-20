@@ -10,6 +10,7 @@
     <nav class="bg-blue-600 p-4 text-white">
         <a href="{{ url('/') }}" class="mr-4">Home</a>
         <a href="{{ route('posts.index') }}" class="mr-4">Posts</a>
+        <a href="{{ route('posts.trash') }}" class="mr-4">Trashed Posts</a>
         <a href="{{ route('users.index') }}" class="mr-4">Users</a>
     </nav>
 
