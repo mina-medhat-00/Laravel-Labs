@@ -14,7 +14,7 @@ class PostStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'string', 'max:5'],
+            'title' => ['required', 'string', 'max:32'],
             'content' => ['required', 'string', 'min:10'],
             'user_id' => ['required', 'exists:users,id']
         ];
