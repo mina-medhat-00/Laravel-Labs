@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\PostStoreRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use App\Http\Requests\PostStoreRequest;
 use App\Models\Post;
 use App\Models\User;
-use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
