@@ -9,7 +9,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <h1 class="text-2xl font-bold mb-4">Create Post</h1>
 
-            <form action="{{ route('posts.store') }}" method="POST" class="bg-white p-6 rounded shadow-md">
+            <form action="{{ route('posts.store') }}" method="POST" class="bg-white p-6 rounded shadow-md" enctype="multipart/form-data">
                 @csrf
                 <div class="mb-4">
                     <label class="block text-gray-700">Title</label>
@@ -23,6 +23,14 @@
                     <label class="block text-gray-700">Content</label>
                     <textarea name="content" class="border border-gray-300 p-2 w-full rounded" rows="5" value="{{old('content')}}"></textarea>
                     @error('content')
+                    <div class="text-red-500">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-gray-700">Image</label>
+                    <input type="file" name="image" class="border border-gray-300 p-2 w-full rounded" rows="5" value="{{old('content')}}"></input>
+                    @error('image')
                     <div class="text-red-500">{{ $message }}</div>
                     @enderror
                 </div>

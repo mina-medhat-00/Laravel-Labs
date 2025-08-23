@@ -14,9 +14,10 @@ class PostStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'string', 'max:32'],
+            'title' => ['required', 'string', 'max:64'],
             'content' => ['required', 'string', 'min:10'],
-            'user_id' => ['required', 'exists:users,id']
+            'user_id' => ['required', 'exists:users,id'],
+            'image_path' => 'nullable|file|mimes:jpg,jpeg,png,pdf,doc,docx,txt|max:2048'
         ];
     }
 

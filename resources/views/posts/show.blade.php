@@ -9,6 +9,13 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="max-w-2xl mx-auto mt-8">
                 <h1 class="text-xl font-bold">{{ $post->title }}</h1>
+                <div class="mb-2">
+                    @if($post->image_url)
+                    <img src="{{ $post->image_url }}"
+                        alt="Post image"
+                        class="w-full h-auto rounded-lg">
+                    @endif
+                </div>
                 <p class="mb-2">{{ $post->content }}</p>
                 <p class="mb-6">By {{ $post->user->name }}</p>
                 <p class="mb-6">Created at {{ $post->created_at }}</p>

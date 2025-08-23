@@ -22,7 +22,7 @@
                     <div>
                         <h2 class="text-lg font-semibold text-gray-800">{{ $post->title }}</h2>
                         <p class="mt-2 text-gray-600 line-clamp-3">{{ $post->content }}</p>
-                        <p class="mt-2 text-sm text-gray-400">📅 {{ $post->created_at }}</p>
+                        <p class="mt-2 text-sm text-gray-400">{{ $post->created_at }}</p>
                     </div>
                     <div class="mt-4 flex space-x-2">
                         <a href="{{ route('posts.show', $post->id) }}"

@@ -6,6 +6,7 @@ use App\Http\Requests\PostStoreRequest;
 use Illuminate\Http\Request;
 use App\Models\Post;
 use App\Models\User;
+use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
@@ -29,6 +30,7 @@ class PostController extends Controller
             'title' => $validated['title'],
             'content' => $validated['content'],
             'user_id' => $validated['user_id'],
+            'image_path' => $request->hasFile('image') ? $request->file('image')->store('images/posts', 'public') : null
         ]);
 
         return redirect()->route('posts.index');
@@ -81,6 +83,12 @@ class PostController extends Controller
     public function forceDelete($id)
     {
         $post = Post::withTrashed()->findOrFail($id);
+        $post->comments()->delete();
+
+        if ($post->image_path && Storage::disk('public')->exists($post->image_path)) {
+            Storage::disk('public')->delete($post->image_path);
+        }
+
         $post->forceDelete();
         return redirect()->route('posts.trash')->with('success', 'Post permanently deleted');
     }

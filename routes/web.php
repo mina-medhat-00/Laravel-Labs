@@ -9,15 +9,21 @@ use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/', function () {
+        return view('welcome');
+    });
+
+    Route::middleware('admin.only')->group(function () {
+        Route::get('/posts/trash', [PostController::class, 'trash'])->name('posts.trash');
+        Route::get('/admin/users', [AdminController::class, 'usersList'])->name('admin.users.index');
+        Route::patch('/admin/users/{user}/change-role', [AdminController::class, 'changeUserRole'])->name('admin.users.change.role');
+    });
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -37,10 +43,4 @@ Route::middleware('auth')->group(function () {
     Route::delete('/posts/{post}', [PostController::class, 'destroy'])->name('posts.destroy');
 
     Route::post('/posts/{id}/comment', [CommentController::class, 'store'])->name('comments.store');
-
-    Route::middleware('admin.only')->group(function () {
-        Route::get('/posts/trash', [PostController::class, 'trash'])->name('posts.trash')->middleware('admin.only');
-        Route::get('/admin/users', [AdminController::class, 'usersList'])->name('admin.users.index')->middleware('admin.only');
-        Route::patch('/admin/users/{user}/change-role', [AdminController::class, 'changeUserRole'])->name('admin.users.change.role')->middleware('admin.only');;
-    });
 });
